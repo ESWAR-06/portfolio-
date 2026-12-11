@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muthu Eswar M R K | Portfolio</title>
+<meta name="description" content="Portfolio of Muthu Eswar M R K, Computer Science student at Thiagarajar College of Engineering, Madurai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0e14; --surface:#141824; --surface2:#1b2133; --text:#e8ebf4; --muted:#8f98b3;
+  --accent:#5eead4; --accent2:#818cf8; --border:#252c42; --radius:16px;
+}
+:root[data-theme="light"]{
+  --bg:#f6f7fb; --surface:#ffffff; --surface2:#eef0f8; --text:#141824; --muted:#5b6482;
+  --accent:#0d9488; --accent2:#4f46e5; --border:#dde1ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:1.1rem}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:22px;align-items:center;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--accent)}
+#theme{background:var(--surface);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem}
+#theme:hover{border-color:var(--accent)}
+@media(max-width:720px){.links a.hide{display:none}}
+
+/* hero */
+.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-120px;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 35%,transparent),transparent 70%);filter:blur(20px);pointer-events:none}
+.hero .tag{color:var(--accent);font-size:.9rem}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.08;margin:14px 0 18px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:600px;color:var(--muted);font-size:1.12rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:12px 22px;border-radius:999px;font-weight:500;border:1px solid var(--border);background:var(--surface);transition:.2s}
+.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0c0e14;border:none}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 22px}
+.stat b{display:block;font-size:1.6rem;color:var(--accent)}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* sections */
+section{padding:70px 0}
+h2{font-size:1.9rem;margin-bottom:34px;display:flex;align-items:center;gap:14px}
+h2::before{content:attr(data-n);font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--accent)}
+h2::after{content:"";flex:1;height:1px;background:var(--border)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:34px}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.card h3{font-size:1rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:5px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.chip.a{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--border))}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.skills .card h3{color:var(--accent);font-size:.9rem;font-family:'JetBrains Mono',monospace;font-weight:500}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.proj{display:flex;flex-direction:column;gap:12px;transition:.25s}
+.proj:hover{transform:translateY(-5px);border-color:var(--accent)}
+.proj .meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.proj h3{font-size:1.15rem}
+.proj p{color:var(--muted);font-size:.95rem;flex:1}
+
+/* timeline */
+.timeline{border-left:2px solid var(--border);margin-left:6px}
+.item{position:relative;padding:0 0 34px 28px}
+.item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.item .when{font-size:.8rem;color:var(--accent)}
+.item h3{font-size:1.15rem;margin:2px 0}
+.item .role{color:var(--muted);font-size:.92rem;margin-bottom:8px}
+.item li{color:var(--muted);margin-left:18px;font-size:.95rem}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.list li{list-style:none;padding:9px 0;border-bottom:1px dashed var(--border);color:var(--muted);font-size:.94rem}
+.list li:last-child{border:none}
+.list li b{color:var(--text);font-weight:500}
+
+/* contact */
+.contact{text-align:center}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+.contact .cta{justify-content:center}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">muthu<span>.</span>eswar</a>
+    <div class="links">
+      <a class="hide" href="#about">About</a>
+      <a class="hide" href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a class="hide" href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" aria-label="Toggle theme">☾</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="tag mono">&lt;hello world /&gt;</div>
+    <h1>I'm <em>Muthu Eswar M R K</em>,<br>a CSE student who builds things.</h1>
+    <p class="lead">Computer Science undergraduate at Thiagarajar College of Engineering, Madurai. I work across full-stack development, cloud applications, and AI/ML, from mobile apps to NLP research.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn" href="mailto:muthueswarmrk@gmail.com">Get in touch</a>
+      <a class="btn" href="https://github.com/ESWAR-06/" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8.58</b><span>CGPA / 10.0</span></div>
+      <div class="stat"><b>4</b><span>Projects built</span></div>
+      <div class="stat"><b>2</b><span>Internships</span></div>
+      <div class="stat"><b>1st</b><span>Code Sync 2024</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <h2 data-n="01.">About</h2>
+    <div class="about">
+      <div>
+        <p>I'm pursuing a B.E. in Computer Science and Engineering at Thiagarajar College of Engineering (2024–2028), based in Tenkasi, Tamil Nadu.</p>
+        <p>My interests span data structures and algorithms, object-oriented programming, full-stack web development, AI and machine learning, and cloud computing. I've interned at Zoho Corporation working on Catalyst, Analytics and Desk, and I've taken part in Smart India Hackathon 2025.</p>
+        <p>Outside coding, I'm an office bearer in the TCE IoT Club, Assistant General Secretary of the Men's Hostel, and a member of the college chess team.</p>
+      </div>
+      <div class="card">
+        <h3>Interests</h3>
+        <div class="chips">
+          <span class="chip a">DSA</span><span class="chip a">OOP</span><span class="chip a">Full-Stack</span>
+          <span class="chip a">AI / ML</span><span class="chip a">Cloud</span><span class="chip a">NLP</span>
+        </div>
+        <h3 style="margin-top:20px">Education</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin:0">B.E. CSE, Thiagarajar College of Engineering<br><span class="mono" style="font-size:.8rem">2024–2028 · CGPA 8.58</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <h2 data-n="02.">Skills</h2>
+    <div class="skills">
+      <div class="card"><h3>languages</h3><div class="chips"><span class="chip">C</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">R</span></div></div>
+      <div class="card"><h3>web &amp; app</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">React Native</span></div></div>
+      <div class="card"><h3>databases &amp; apis</h3><div class="chips"><span class="chip">SQL</span><span class="chip">Cloud Databases</span><span class="chip">REST APIs</span></div></div>
+      <div class="card"><h3>linux &amp; scripting</h3><div class="chips"><span class="chip">Linux</span><span class="chip">Bash</span></div></div>
+      <div class="card"><h3>version control</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <h2 data-n="03.">Projects</h2>
+    <div class="projects">
+      <article class="card proj">
+        <div class="meta mono"><span>Sep 2026</span><span>Team · 2</span></div>
+        <h3>Tamil-English Code-Mixed Text Translation</h3>
+        <p>Analyzed how agglutination and spelling variations affect Tanglish translation, and evaluated NMT models including NLLB, IndicTrans and mBART using a two-stage normalization and translation pipeline.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">NLP</span><span class="chip">NMT</span></div>
+      </article>
+      <article class="card proj">
+        <div class="meta mono"><span>Jul 2026</span><span>Internship · Individual</span></div>
+        <h3>Website Health Monitoring &amp; Analysis System</h3>
+        <p>Automated system that monitors webpages for SEO, response time, broken links and overall health, with scheduled analysis, cloud report storage and CSV export.</p>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Zoho Catalyst</span></div>
+      </article>
+      <article class="card proj">
+        <div class="meta mono"><span>Nov 2025</span><span>Team · 3</span></div>
+        <h3>Bluetooth-Based Smart Attendance System</h3>
+        <p>Attendance system using RSSI-based proximity detection and fingerprint authentication to verify classroom presence and prevent proxy attendance.</p>
+        <div class="chips"><span class="chip">Bluetooth</span><span class="chip">ADALM-Pluto</span><span class="chip">Mobile App</span></div>
+      </article>
+      <article class="card proj">
+        <div class="meta mono"><span>Sep 2025</span><span>SIH 2025 · Team · 6</span></div>
+        <h3>Civic Issue Reporting &amp; Resolution System</h3>
+        <p>Mobile platform where citizens report civic issues with photos, videos, text or voice, with accurate GPS tracking of each reported location.</p>
+        <div class="chips"><span class="chip">React Native</span><span class="chip">Node.js</span><span class="chip">SQL</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <h2 data-n="04.">Experience</h2>
+    <div class="timeline">
+      <div class="item">
+        <div class="when mono">Jun 9 – Jul 10, 2026</div>
+        <h3>Zoho Corporation, Tenkasi</h3>
+        <div class="role">Student Intern</div>
+        <ul>
+          <li>Worked with Zoho Catalyst, Zoho Analytics, cloud databases, API development and cloud application development.</li>
+          <li>Hands-on with Zoho Desk, ticket management workflows, SEO analysis, SMTP configuration and cloud-based application services.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="when mono">Jul 1 – Jul 15, 2025</div>
+        <h3>Yaar Solutions, Tenkasi</h3>
+        <div class="role">Student Intern</div>
+        <ul><li>Worked on front-end web development and responsive website design.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap reveal">
+    <h2 data-n="05.">Certifications &amp; Activities</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Certifications</h3>
+        <ul class="list">
+          <li><b>Introduction to Machine Learning (Tamil)</b><br>NPTEL, IIT Madras · Elite + Silver</li>
+          <li><b>Time Series Modelling and Forecasting with Applications in R</b><br>NPTEL, IIT Bombay · Elite + Silver</li>
+          <li><b>Web Development: HTML5, CSS, JavaScript</b><br>Infosys Springboard</li>
+          <li><b>Fundamentals of Cybersecurity (EDU-102)</b><br>Zscaler Training</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Leadership &amp; Activities</h3>
+        <ul class="list">
+          <li><b>Office Bearer, TCE IoT Club</b><br>Planning and organizing technical activities and events</li>
+          <li><b>Assistant General Secretary, TCE Men's Hostel</b><br>Coordinating hostel activities and student affairs</li>
+          <li><b>Member, TCE Chess Team</b><br>Represented the college; organized chess tournaments</li>
+          <li><b>1st Place, Code Sync 2024</b><br>Coding competition by the AlgoGeeks Club</li>
+          <li><b>Article Contributor, TCE Techazine</b><br>Published an article on Multimodal AI (May 2025)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <h2 data-n="06." style="justify-content:center">Contact</h2>
+    <p>I'm open to internships, collaborations and interesting projects. Feel free to reach out.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:muthueswarmrk@gmail.com">muthueswarmrk@gmail.com</a>
+      <a class="btn" href="tel:+918870918854">+91 88709 18854</a>
+      <a class="btn" href="https://github.com/ESWAR-06/" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/muthu-eswar-44a527398/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Muthu Eswar M R K · Tenkasi, Tamil Nadu, India</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // theme toggle (remembers choice when storage is available)
+  const root = document.documentElement, btn = document.getElementById('theme');
+  function setTheme(t){ root.dataset.theme = t; btn.textContent = t === 'light' ? '☀' : '☾'; try{ localStorage.setItem('theme', t) }catch(e){} }
+  let saved = null; try{ saved = localStorage.getItem('theme') }catch(e){}
+  setTheme(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  btn.onclick = () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+
+  // scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
